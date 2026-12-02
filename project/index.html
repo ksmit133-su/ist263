@@ -68,7 +68,7 @@
         <div class="nav-left">KAY / ARCHITECTURE</div>
         <div class="nav-right">
             <a href="index.html">JOURNALS</a> /
-            <a href="about.html" class="active-link">ABOUT</a> 
+            <a href="about.html">ABOUT</a> 
         </div>
     </header>
 
@@ -86,7 +86,6 @@
             
             <!-- Hanging Plant Decor -->
               <img src="../images/index page images/drawn-hanging-plants.png" alt="hanging plnt" class="decor-hanging">
-
 
             <!-- Top Shelf -->
             <div class="shelf-container level-top">
@@ -185,16 +184,15 @@
 
         </div>
 
-        <!-- Filter / Navigation Grid Component -->
-        <div class="cards-row-bottom">
-                <div class="nav-card wide-card" onclick="NotebooksOff(); BookOtherOn();">
-                    <div class="card-header justify-center">
-                        <span class="dot dot-tan"></span>
-                        <h3>Other</h3>
-                    </div>
-                    <p class="card-dates">SIDE PROJECTS & EXTRAS</p>
-                </div>
-            </div>
+        <!-- Year Buttons (hollow dot = notebook still being filled) -->
+        <div class="year-buttons">
+            <button class="year-btn" onclick="NotebooksOff(); Book2026On();"><span class="dot hollow"></span>2026</button>
+            <button class="year-btn" onclick="NotebooksOff(); Book2025On();"><span class="dot"></span>2025</button>
+            <button class="year-btn" onclick="NotebooksOff(); Book2024On();"><span class="dot"></span>2024</button>
+            <button class="year-btn" onclick="NotebooksOff(); Book2023On();"><span class="dot"></span>2023</button>
+            <button class="year-btn" onclick="NotebooksOff(); Book2022On();"><span class="dot"></span>2022</button>
+            <button class="year-btn" onclick="NotebooksOff(); BookOtherOn();"><span class="dot"></span>OTHER</button>
+        </div>
 
             <p class="action-footer-text">tap a notebook to open it · turn on the music for company</p>
 
@@ -203,115 +201,235 @@
 
     </main>
 
-    <!-- Open Notebook Popup Modal -->
+   <!-- Open Notebook Popup Modal -->
     <div id="notebook-modal" class="modal-overlay">
-        <div class="open-journal">
-            
-            <button class="close-btn" onclick="NotebooksOff()">✕ Close Journal</button>
-            
+        <div class="journal-modal">
+
             <!-- 2022 Notebook -->
             <div id="book2022">
-                <div id="page2022-1" class="journal-spread">
-                    <div class="page left-page">
-                        <span class="page-tag">2022–2023 · PAGE 1 OF 2</span>
-                        <h2>Mexico D.F. Community Center</h2>
-                        <p>community centered terrocatta brick with tradtional south merican celocia design for natural light.</p>
-                    </div>
-                    <div class="page right-page">
-                        <img src="../images/2nd year/expolded axon.png" alt="Community Center">
-                        <p class="caption">Fig 1.1 - Exploded Axonometric</p>
-                    </div>
+                <div class="journal-top-bar">
+                    <h1>Architecture Journals</h1>
+                    <div class="journal-meta">2022–2023 · Notebook 1</div>
                 </div>
 
-                <div id="page2022-2" class="journal-spread">
-                    <div class="page left-page">
-                        <span class="page-tag">2022–2023 · PAGE 2 OF 2</span>
-                        <h2>Willow Point Retreat</h2>
-                        <p>primarly wood based structure with simple and site spacific design.</p>
+                <div class="notebook-cover">
+                    <div id="page2022-1" class="notebook-spread">
+                        <div class="journal-page left">
+                            <div class="page-header"><span>Spring</span><span>2023</span></div>
+                            <div>
+                                <h2 class="page-title">Mexico D.F. Community Center</h2>
+                                <p>community centered terrocatta brick with tradtional south merican celocia design for natural light.</p>
+                            </div>
+                            <div class="page-footer"><span>01</span></div>
+                        </div>
+                        <div class="journal-page right">
+                            <div class="page-header"><span>Community Center</span><span>Fig 1.1</span></div>
+                            <div class="sketch-frame"><img src="../images/2nd year/expolded axon.png" alt="Community Center"></div>
+                            <div class="page-footer"><span>Exploded Axonometric · 02</span></div>
+                        </div>
                     </div>
-                    <div class="page right-page">
-                        <img src="https://unsplash.com" alt="Pocket Park">
-                        <p class="caption">Fig 1.2 - Site Plan & Circulation</p>
+
+                    <div id="page2022-2" class="notebook-spread">
+                        <div class="journal-page left">
+                                <div class="page-header"><span>Spring</span><span>Fig 1.2</span></div>
+                                <div class="sketch-frame"><img src="../images/2nd year/site axon-image.jpg"></div>
+                                <div class="page-footer"><span>Site Axonometric · 02</span></div>
+                        </div>
+                        <div class="journal-page right">
+                            <div class="page-header"><span>Community Center</span><span>Fig 1.3</span></div>
+                            <div class="sketch-frame"><img src="../images/2nd year/greenhouse_illustrative_render.png"></div>
+                            <div class="page-footer"><span>Site Plan &amp; Circulation · 04</span></div>
+                        </div>
                     </div>
+                    <div class="bookmark-ribbon"></div>
                 </div>
 
-                <div class="flip-controls">
-                    <button onclick="Show2022Page1()">← Page 1</button>
-                    <button onclick="Show2022Page2()">Page 2 →</button>
+                <div class="journal-controls">
+                    <button class="btn-shelf" onclick="NotebooksOff()">← Back to shelf</button>
+                    <span class="page-counter">2022–2023</span>
+                    <div class="page-nav-buttons">  
+                        <button class="btn-nav" onclick="Show2022Page1()">← Previous</button>
+                        <button class="btn-nav" onclick="Show2022Page2()">Next →</button>
+                    </div>
                 </div>
             </div>
 
             <!-- 2023 Notebook -->
             <div id="book2023">
-                <div class="journal-spread">
-                    <div class="page left-page">
-                        <span class="page-tag">2023–2024 · STUDIO WORK</span>
-                        <h2>Southside Syracuse Community Greenhouse</h2>
-                        <p>Full-scale prototype, timber frame with polycarbonate glazing.</p>
+                <div class="journal-top-bar">
+                    <h1>Architecture Journals</h1>
+                    <div class="journal-meta">2023–2024 · Notebook 2</div>
+                </div>
+
+                <div class="notebook-cover">
+                    <div class="notebook-spread">
+                        <div class="journal-page left">
+                            <div class="page-header"><span>Spring</span><span>2024</span></div>
+                            <div>
+                                <h2 class="page-title">Southside Syracuse Community Greenhouse</h2>
+                                <p>Full-scale prototype, timber frame with polycarbonate glazing.</p>
+                            </div>
+                            <div class="page-footer"><span>01</span></div>
+                        </div>
+                        <div class="journal-page right">
+                            <div class="page-header"><span>Greenhouse Prototype</span><span>Fig 2.1</span></div>
+                            <div class="sketch-frame"><img src="https://unsplash.com" alt="Community Greenhouse"></div>
+                            <div class="page-footer"><span>Facade &amp; Atrium Massing · 02</span></div>
+                        </div>
                     </div>
-                    <div class="page right-page">
-                        <img src="https://unsplash.com" alt="Community Library">
-                        <p class="caption">Fig 2.1 - Facade & Atrium Massing</p>
+                    <div class="bookmark-ribbon"></div>
+                </div>
+
+                <div class="journal-controls">
+                    <button class="btn-shelf" onclick="NotebooksOff()">← Back to shelf</button>
+                    <span class="page-counter">2023–2024</span>
+                    <div class="page-nav-buttons">
+                        <button class="btn-nav" disabled>← Previous</button>
+                        <button class="btn-nav" disabled>Next →</button>
                     </div>
                 </div>
             </div>
 
             <!-- 2024 Notebook -->
             <div id="book2024">
-                <div class="journal-spread">
-                    <div class="page left-page">
-                        <span class="page-tag">2024–2025 · STUDIO WORK</span>
-                        <h2>Deptford Roots Wellness Center</h2>
-                        <p>Enginered wood with community and confert focused.</p>
+                <div class="journal-top-bar">
+                    <h1>Architecture Journals</h1>
+                    <div class="journal-meta">2024–2025 · Notebook 3</div>
+                </div>
+
+                <div class="notebook-cover">
+                    <div class="notebook-spread">
+                        <div class="journal-page left">
+                            <div class="page-header"><span>Page 01</span><span>Studio Work</span></div>
+                            <div>
+                                <h2 class="page-title">Deptford Roots Wellness Center</h2>
+                                <p>Enginered wood with community and confert focused.</p>
+                            </div>
+                            <div class="page-footer"><span>01</span></div>
+                        </div>
+                        <div class="journal-page right">
+                            <div class="page-header"><span>Page 02</span><span>Fig 3.1</span></div>
+                            <div class="sketch-frame"><img src="https://unsplash.com" alt="Wellness Center"></div>
+                            <div class="page-footer"><span>Structural Axonometric · 02</span></div>
+                        </div>
                     </div>
-                    <div class="page right-page">
-                        <img src="https://unsplash.com" alt="Timber Housing">
-                        <p class="caption">Fig 3.1 - Structural Axonometric</p>
+                    <div class="bookmark-ribbon"></div>
+                </div>
+
+                <div class="journal-controls">
+                    <button class="btn-shelf" onclick="NotebooksOff()">← Back to shelf</button>
+                    <span class="page-counter">2024–2025</span>
+                    <div class="page-nav-buttons">
+                        <button class="btn-nav" disabled>← Previous</button>
+                        <button class="btn-nav" disabled>Next →</button>
                     </div>
                 </div>
             </div>
 
             <!-- 2025 Notebook -->
             <div id="book2025">
-                <div class="journal-spread">
-                    <div class="page left-page">
-                        <span class="page-tag">2025–2026 · STUDIO WORK</span>
-                        <h2>Toyworks</h2>
-                        <p>Mass timber structure with box store typology.</p>
+                <div class="journal-top-bar">
+                    <h1>Architecture Journals</h1>
+                    <div class="journal-meta">2025–2026 · Notebook 4</div>
+                </div>
+
+                <div class="notebook-cover">
+                    <div class="notebook-spread">
+                        <div class="journal-page left">
+                            <div class="page-header"><span>Page 01</span><span>Studio Work</span></div>
+                            <div>
+                                <h2 class="page-title">Toyworks</h2>
+                                <p>Mass timber structure with box store typology.</p>
+                            </div>
+                            <div class="page-footer"><span>01</span></div>
+                        </div>
+                        <div class="journal-page right">
+                            <div class="page-header"><span>Page 02</span><span>Fig 4.1</span></div>
+                            <div class="sketch-frame"><img src="https://unsplash.com" alt="Toyworks"></div>
+                            <div class="page-footer"><span>Interior Gallery Section · 02</span></div>
+                        </div>
                     </div>
-                    <div class="page right-page">
-                        <img src="https://unsplash.com" alt="Waterfront Museum">
-                        <p class="caption">Fig 4.1 - Interior Gallery Section</p>
+                    <div class="bookmark-ribbon"></div>
+                </div>
+
+                <div class="journal-controls">
+                    <button class="btn-shelf" onclick="NotebooksOff()">← Back to shelf</button>
+                    <span class="page-counter">2025–2026</span>
+                    <div class="page-nav-buttons">
+                        <button class="btn-nav" disabled>← Previous</button>
+                        <button class="btn-nav" disabled>Next →</button>
                     </div>
                 </div>
             </div>
 
             <!-- 2026 Notebook -->
             <div id="book2026">
-                <div class="journal-spread">
-                    <div class="page left-page">
-                        <span class="page-tag">2026–2027 · THESIS</span>
-                        <h2>Thesis Proposal</h2>
-                        <p>Researching low-carbon rammed earth construction techniques for cold-climate urban infill.</p>
+                <div class="journal-top-bar">
+                    <h1>Architecture Journals</h1>
+                    <div class="journal-meta">2026–2027 · Notebook 5</div>
+                </div>
+
+                <div class="notebook-cover">
+                    <div class="notebook-spread">
+                        <div class="journal-page left">
+                            <div class="page-header"><span>Page 01</span><span>Thesis</span></div>
+                            <div>
+                                <h2 class="page-title">Thesis Proposal</h2>
+                                <p>Researching low-carbon rammed earth construction techniques for cold-climate urban infill.</p>
+                            </div>
+                            <div class="page-footer"><span>01</span></div>
+                        </div>
+                        <div class="journal-page right">
+                            <div class="page-header"><span>Page 02</span><span>Fig 5.1</span></div>
+                            <div class="sketch-frame"><img src="https://unsplash.com" alt="Thesis Research"></div>
+                            <div class="page-footer"><span>Material &amp; Wall Detail · 02</span></div>
+                        </div>
                     </div>
-                    <div class="page right-page">
-                        <img src="https://unsplash.com" alt="Thesis Research">
-                        <p class="caption">Fig 5.1 - Material & Wall Detail</p>
+                    <div class="bookmark-ribbon"></div>
+                </div>
+
+                <div class="journal-controls">
+                    <button class="btn-shelf" onclick="NotebooksOff()">← Back to shelf</button>
+                    <span class="page-counter">2026–2027</span>
+                    <div class="page-nav-buttons">
+                        <button class="btn-nav" disabled>← Previous</button>
+                        <button class="btn-nav" disabled>Next →</button>
                     </div>
                 </div>
             </div>
 
             <!-- Other Notebook -->
             <div id="bookother">
-                <div class="journal-spread">
-                    <div class="page left-page">
-                        <span class="page-tag">OTHER · SKETCHBOOK</span>
-                        <h2>Travel & Field Sketches</h2>
-                        <p>Quick ink and watercolor studies drawn on location during summer architecture trips.</p>
+                <div class="journal-top-bar">
+                    <h1>Architecture Journals</h1>
+                    <div class="journal-meta">Other · Sketchbook</div>
+                </div>
+
+                <div class="notebook-cover">
+                    <div class="notebook-spread">
+                        <div class="journal-page left">
+                            <div class="page-header"><span>Page 01</span><span>Other</span></div>
+                            <div>
+                                <h2 class="page-title">Travel &amp; Field Sketches</h2>
+                                <p>Quick ink and watercolor studies drawn on location during summer architecture trips.</p>
+                            </div>
+                            <div class="page-footer"><span>01</span></div>
+                        </div>
+                        <div class="journal-page right">
+                            <div class="page-header"><span>Page 02</span><span>Ink Sketchbook</span></div>
+                            <div class="sketch-frame"><img src="https://unsplash.com" alt="Travel Sketches"></div>
+                            <div class="page-footer"><span>Summer Studies · 02</span></div>
+                        </div>
                     </div>
-                    <div class="page right-page">
-                        <img src="https://unsplash.com" alt="Travel Sketches">
-                        <p class="caption">Ink Sketchbook - Summer Studies</p>
+                    <div class="bookmark-ribbon"></div>
+                </div>
+
+                <div class="journal-controls">
+                    <button class="btn-shelf" onclick="NotebooksOff()">← Back to shelf</button>
+                    <span class="page-counter">Other</span>
+                    <div class="page-nav-buttons">
+                        <button class="btn-nav" disabled>← Previous</button>
+                        <button class="btn-nav" disabled>Next →</button>
                     </div>
                 </div>
             </div>

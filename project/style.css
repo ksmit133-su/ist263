@@ -21,7 +21,7 @@ body {
     align-items: center;
     padding: 24px 40px;
     font-family: Arial, sans-serif;
-    font-size: 11px;
+    font-size: 0.6875em;
     letter-spacing: 2px;
     font-weight: bold;
 }
@@ -44,7 +44,7 @@ body {
     border: 1px solid #111111;
     padding: 6px 16px;
     border-radius: 20px;
-    font-size: 12px;
+    font-size: 0.75em;
 }
 
 /* 3. Global Structural Wrappers */
@@ -56,14 +56,14 @@ body {
 }
 
 .main-header h1 {
-    font-size: 52px;
+    font-size: 3.25em;
     font-weight: normal;
     font-style: italic;
     margin-bottom: 20px;
 }
 
 .main-header .subtitle {
-    font-size: 16px;
+    font-size: 1em;
     line-height: 1.6;
     color: #8c8b88;
     font-family: Arial, sans-serif;
@@ -95,7 +95,7 @@ body {
     background-color: #111111;
 }
 
-.hanging-pot { font-size: 24px; margin-top: -10px; }
+.hanging-pot { font-size: 1.5em; margin-top: -10px; }
 
 .vines {
     display: flex;
@@ -143,7 +143,7 @@ body {
     border-radius: 0 0 4px 4px;
 }
 
-/* 5. Minimalist Notebook Architecture */
+/* 5. notebook spines */
 .book-spine {
     width: 65px;
     border: 2px solid #111111;
@@ -200,6 +200,50 @@ body {
     color: #666666;
 }
 
+/* 6. below the shelves navigation bar to journals */
+.quick-nav-section {
+    margin-top: 40px;
+    font-family: monospace;
+}
+
+.cards-grid {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.cards-row-bottom {
+    display: flex;
+    justify-content: center;
+}
+
+.nav-card {
+    background-color: rgba(22, 21, 18, 0.9);
+    border: 1px solid #111111;
+    border-radius: 6px;
+    padding: 12px 18px;
+    min-width: 175px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.wide-card { min-width: 220px; }
+.card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+.justify-center { justify-content: center; }
+.card-header h3 { font-size: 13px; color: #eaeaea; }
+
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot-orange { background-color: #e2725b; }
+.dot-green  { background-color: #529281; }
+.dot-yellow { background-color: #e5b25d; }
+.dot-blue   { background-color: #4a7ca3; }
+.dot-purple { background-color: #926fa3; }
+.dot-tan    { background-color: #ca9f77; }
+
+.card-dates { font-size: 10px; color: #a0a0a0; }
+.wide-card .card-dates { text-align: center; }
 
 .action-footer-text {
     margin-top: 40px;
@@ -225,42 +269,249 @@ footer {
     font-size: 13px;
 }
 
-/* 8. Modal Popup & Lab 12 "Hide All" Rules */
+/* Year buttons */
+.year-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.year-btn {
+    background-color: #ffffff;
+    color: #111111;
+    border: 1px solid #111111;
+    padding: 12px 24px;
+    font-family: 'Space Mono', 'Courier New', monospace;
+    font-size: 14px;
+    letter-spacing: 3px;
+    cursor: pointer;
+}
+
+.year-btn:hover {
+    background-color: #111111;
+    color: #ffffff;
+}
+
+.year-btn .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    background-color: #111111;
+    border: 1px solid #111111;
+    margin-right: 12px;
+}
+
+.year-btn .dot.hollow {
+    background-color: transparent;
+}
+
+.year-btn:hover .dot {
+    background-color: #ffffff;
+    border-color: #ffffff;
+}
+
+.year-btn:hover .dot.hollow {
+    background-color: transparent;
+}
+
+/* 7. Open Journal Popup  */
 .modal-overlay {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(10, 10, 8, 0.85);
+    background-color: #1A1715;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
+    overflow-y: auto;
     z-index: 1000;
 }
 
-.open-journal {
-    background-color: #f4f1ea;
-    color: #1a1916;
-    width: 90%;
-    max-width: 850px;
-    border-radius: 12px;
+/* Open Journal Background */
+.journal-modal {
+    background-color: #1A1715;
+    color: #FAF7F0;
+    font-family: 'Space Mono', monospace;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
     padding: 30px;
-    position: relative;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+/* keeps the open journals the same size */
+.journal-modal > div {
+    width: 100%;
+    max-width: 1050px;
+}
+/* Top Header of open journal */
+.journal-top-bar {
+    text-align: center;
+    margin-bottom: 24px;
 }
 
-.close-btn {
+.journal-top-bar h1 {
+    font-size: 32px;
+    color: #B8B2A8;
+    margin-bottom: 6px;
+}
+
+.journal-meta {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #FAF7F0;
+    text-transform: uppercase;
+    border-bottom: 2px solid #D66845;
+    display: inline-block;
+    padding-bottom: 6px;
+}
+
+/* Dark Brown Notebook Cover */
+.notebook-cover {
+    background-color: #2A2019;
+    padding: 14px;
+    border-radius: 6px;
+    box-shadow: 0 20px 40px black;
+    max-width: 1050px;
+    width: 100%;
+    position: relative;
+}
+
+/* Two-Page Cream Spread  */
+.notebook-spread {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: #FAF7F0;
+    color: #22201E;
+    border-radius: 3px;
+    min-height: 560px;
+}
+
+/* Simple Center Crease Line */
+.journal-page.left {
+    border-right: 2px solid #E2DDD2;
+}
+
+/* Bookmark Ribbon */
+.bookmark-ribbon {
     position: absolute;
-    top: -35px;
-    right: 0;
-    background: none;
+    bottom: -16px;
+    left: 50%;
+    margin-left: -7px;
+    width: 14px;
+    height: 16px;
+    background-color: #D66845;
+}
+
+/* Individual Left & Right Pages */
+.journal-page {
+    flex: 1;
+    padding: 36px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #78736E;
+    border-bottom: 1px solid #DCD6CA;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.page-title {
+    font-size: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 0 20px 0;
+}
+
+/* Sketch / Image Frame */
+.sketch-frame {
+    flex-grow: 1;
+    border: 1px dashed #C5BEB2;
+    background-color: #F4F0E6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.sketch-frame img {
+    max-width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+}
+
+.page-footer {
+    font-size: 11px;
+    color: #78736E;
+    display: flex;
+    justify-content: space-between;
+}
+
+.journal-page.right .page-footer {
+    justify-content: flex-end;
+}
+
+/* Bottom Navigation Bar */
+.journal-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1050px;
+    margin-top: 24px;
+}
+
+.btn-shelf {
+    background-color: #FAF7F0;
+    color: #22201E;
     border: none;
-    color: #ffffff;
-    font-family: monospace;
-    font-size: 14px;
+    padding: 10px 18px;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    border-radius: 3px;
     cursor: pointer;
 }
 
+.page-counter {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #B8B2A8;
+}
+
+.page-nav-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-nav {
+    background-color: #2B2724;
+    color: #FAF7F0;
+    border: 1px solid #3E3934;
+    padding: 10px 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.btn-nav:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
 
 /* Hide popup and all 6 notebooks until clicked */
 #notebook-modal,
@@ -274,87 +525,15 @@ footer {
     display: none;
 }
 
-
-.journal-spread {
-    display: flex;
-    gap: 20px;
-    min-height: 360px;
-}
-
-.page {
-    flex: 1;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.left-page {
-    text-align: left;
-    border-right: 1px dashed #ccc5b9;
-}
-
-.page-tag {
-    font-family: monospace;
-    font-size: 12px;
-    color: #8c8b88;
-    margin-bottom: 10px;
-}
-
-.left-page h2 {
-    font-size: 28px;
-    margin-bottom: 15px;
-    font-style: italic;
-}
-
-.left-page p {
-    font-family: Arial, sans-serif;
-    font-size: 15px;
-    line-height: 1.6;
-    color: #333333;
-}
-
-.right-page img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-    border: 1px solid #d4cfc3;
-    border-radius: 4px;
-    margin-bottom: 10px;
-}
-
-.caption {
-    font-family: monospace;
-    font-size: 11px;
-    color: #666666;
-    text-align: center;
-}
-
-.flip-controls {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 20px;
-    padding-top: 15px;
-    border-top: 1px solid #e0dcd3;
-}
-
-.flip-controls button {
-    background-color: #1a1916;
-    color: #ffffff;
-    border: none;
-    padding: 8px 18px;
-    border-radius: 6px;
-    font-family: monospace;
-    cursor: pointer;
-}
-
 @media (max-width: 700px) {
-    .journal-spread { flex-direction: column; }
-    .left-page { border-right: none; border-bottom: 1px dashed #ccc5b9; }
+    .notebook-spread { grid-template-columns: 1fr; }
+    .journal-page.left { border-right: none; border-bottom: 2px solid #E2DDD2; }
+    .journal-modal { padding: 16px; }
 }
 
 
-/* 2-Column Flexbox Container */
+
+/* ABOUT PAGE: 2-Column Flexbox Container */
 .about-wrapper {
     max-width: 1000px;
     margin: 50px auto;
