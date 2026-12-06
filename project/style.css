@@ -6,7 +6,7 @@
 }
 
 body {
-    font-family: 'Courier New', Courier, monospace;
+    font-family: "Space Mono", "Courier Prime", Courier, monospace;
     background-color: #ffffff;
     color: #111111;
     background-image: radial-gradient(#d1d1d1 1px, transparent 1px);
@@ -56,9 +56,10 @@ body {
 }
 
 .main-header h1 {
+    font-family: "Space Mono", monospace;
     font-size: 3.25em;
-    font-weight: normal;
-    font-style: italic;
+    font-weight: 700;
+    font-style: normal;
     margin-bottom: 20px;
 }
 
