@@ -525,9 +525,10 @@ footer {
     display: none;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 800px) {
     .notebook-spread { grid-template-columns: 1fr; }
-    .journal-page.left { border-right: none; border-bottom: 2px solid #E2DDD2; }
+    .journal-page.left {display: none;}
+    .journal-page.left { border-right: none;}
     .journal-modal { padding: 16px; }
 }
 
@@ -660,13 +661,14 @@ footer {
 }
 
 /* Responsive: Stacks photo on top of text on smaller screens */
-@media (max-width: 768px) {
+@media (max-width: 800px) {
     .about-wrapper {
         flex-direction: column;
         align-items: center;
     }
-    .about-hanging-plant {
-        display: none;
+    .hanging-plants {
+        max-width: 100%;
+        margin:0 auto;
     }
 }
 
