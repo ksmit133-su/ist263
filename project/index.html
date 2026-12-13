@@ -69,9 +69,35 @@
             document.getElementById('page2022-2').style.display = 'flex';
         }
     </script>
+
+<style>
+    .left-vines-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 80vh;             
+  width: auto;             
+  max-width: 50vw;          
+  object-fit: contain;
+  object-position: top left;
+  mix-blend-mode: multiply; /* Makes the light gray background transparent */
+  pointer-events: none;     /* Lets you click through the image */
+  z-index: 0;
+}
+
+/* Scales down nicely on smaller laptop or phone screens */
+@media (max-width: 768px) {
+  .left-vines-bg {
+    height: 35vh;
+    max-width: 35vw;
+    opacity: 0.75;
+  }
+}
+</style>    
 </head>
 <body>
-
+    
+  <img src="../images/index page images/background.png" alt="" class="left-vines-bg">
     <!-- Top Navigation -->
      <header class="navbar">
         <div class="nav-left">KAY / ARCHITECTURE</div>
@@ -94,8 +120,7 @@
         <div class="room-canvas">
             
             <!-- Hanging Plant Decor -->
-              <img class=hanging-plants src="../images/index page images/drawn-hanging-plants.png" alt="hanging plants" class="decor-hanging">
-
+            
             <!-- Top Shelf -->
             <div class="shelf-container level-top">
                 <div class="shelf-items">
@@ -103,23 +128,24 @@
                     <!-- Potted plant on the right side of the top shelf -->
                     <img src="../images/index page images/potted-plant01.png" alt="Potted plant" class="decor-plant">
                     
-                    <!-- 2022-23 Notebook -->
-                    <div class="book-spine height-tall orange-spine" onclick="NotebooksOff(); Book2022On();">
+                   
+                    <!-- 2026 Notebook -->
+                    <div class="book-spine height-tall purple-spine" onclick="NotebooksOff(); Book2026On();">
                         <div class="spine-content">
-                            <span class="year">2022</span>
-                            <div class="diamonds">♦<br>♦</div>
+                            <span class="year">2026</span>
+                            <div class="circle-badge">◎</div>
                         </div>
                     </div>
-
-                    <!-- 2023-24 Notebook -->
-                    <div class="book-spine height-max green-spine" onclick="NotebooksOff(); Book2023On();">
+                    
+                     <!-- 2025 Notebook -->
+                    <div class="book-spine height-max blue-spine" onclick="NotebooksOff(); Book2025On();">
                         <div class="spine-content">
-                            <span class="year">2023</span>
-                            <div class="semicircles">D<br>D<br>D</div>
+                            <span class="year">2025</span>
+                            <span class="star-symbol">✦</span>
                         </div>
                     </div>
-
-                    <!-- 2024-25 Notebook -->
+                    
+                    <!-- 2024 Notebook -->
                     <div class="book-spine height-medium yellow-spine" onclick="NotebooksOff(); Book2024On();">
                         <div class="spine-content">
                             <span class="year">2024</span>
@@ -128,13 +154,11 @@
                     </div>
 
                     <!-- Small Mug/Cup item acting as a spacer -->
-                    <div class="mini-cup">☕ </div>
+                 
 
                     <!-- Sleeping Cat element with custom Zzz text markers -->
                      <img src="../images/index page images/Sleeping-Cat.png" alt="Sleeping cat" class="decor-cat">
-                    <div class="sleeping-cat">
-                        🐱<span class="zzz z1">z</span><span class="zzz z2">z</span>
-                    </div>
+
 
                 </div>
                 <!-- Structural wood surface bar -->
@@ -151,19 +175,19 @@
                     <!-- Desk Lamp Object -->
                     <img src="../images/index page images/desk-lamp.png" alt="Desk lamp" class="decor-lamp">
 
-                    <!-- 2025-26 Notebook -->
-                    <div class="book-spine height-max blue-spine" onclick="NotebooksOff(); Book2025On();">
+                    <!-- 2023 Notebook -->
+                    <div class="book-spine height-max green-spine" onclick="NotebooksOff(); Book2023On();">
                         <div class="spine-content">
-                            <span class="year">2025</span>
-                            <span class="star-symbol">✦</span>
+                            <span class="year">2023</span>
+                            <div class="semicircles">D<br>D<br>D</div>
                         </div>
                     </div>
 
-                    <!-- 2026-27 Notebook -->
-                    <div class="book-spine height-tall purple-spine" onclick="NotebooksOff(); Book2026On();">
+                    <!-- 2022 Notebook -->
+                    <div class="book-spine height-tall orange-spine" onclick="NotebooksOff(); Book2022On();">
                         <div class="spine-content">
-                            <span class="year">2026</span>
-                            <div class="circle-badge">◎</div>
+                            <span class="year">2022</span>
+                            <div class="diamonds">♦<br>♦</div>
                         </div>
                     </div>
 
@@ -196,10 +220,10 @@
         <!-- Year Buttons (hollow dot = notebook still being filled) -->
         <div class="year-buttons">
             <button class="year-btn" onclick="NotebooksOff(); Book2026On();"><span class="dot hollow"></span>2026</button>
-            <button class="year-btn" onclick="NotebooksOff(); Book2025On();"><span class="dot"></span>2025</button>
-            <button class="year-btn" onclick="NotebooksOff(); Book2024On();"><span class="dot"></span>2024</button>
+            <button class="year-btn" onclick="NotebooksOff(); Book2025On();"><span class="dot"></span>2025</button> 
+            <button class="year-btn" onclick="NotebooksOff(); Book2024On();"><span class="dot"></span>2024</button> 
             <button class="year-btn" onclick="NotebooksOff(); Book2023On();"><span class="dot"></span>2023</button>
-            <button class="year-btn" onclick="NotebooksOff(); Book2022On();"><span class="dot"></span>2022</button>
+            <button class="year-btn" onclick="NotebooksOff(); Book2022On();"><span class="dot"></span>2022</button>                                             
             <button class="year-btn" onclick="NotebooksOff(); BookOtherOn();"><span class="dot"></span>OTHER</button>
         </div>
 
@@ -216,13 +240,12 @@
 
             <!-- 2022 Notebook -->
             <div id="book2022">
-            <div class="journal-top-bar">
-                <h1>Architecture Journals</h1>
-                <div class="journal-meta">2022–2023 · Notebook 1</div>
-            </div>
-
+                <div class="journal-top-bar">
+                    <h1>Architecture Journals</h1>
+                    <div class="journal-meta">2022–2023 · Notebook 1</div>
+                </div>
             <div class="notebook-cover">
-                <!-- Spread 1 (Pages 01–02) -->
+            <!-- Spread 1 (Pages 01–02) -->
                 <div id="page2022-1" class="notebook-spread active">
                 <div class="journal-page left">
                     <div class="page-header"><span>Spring</span><span>2023</span></div>
@@ -232,9 +255,10 @@
                     </div>
                     <div class="page-footer"><span>01</span></div>
                 </div>
+
                 <div class="journal-page right">
                     <div class="page-header"><span>Community Center</span><span>Fig 1.1</span></div>
-                    <div class="sketch-frame"><img src="../images/2nd year/expolded axon.png" alt="Community Center"></div>
+                    <div class="sketch-frame"><img src="../images/2nd year/site axon-image.jpg" alt="Site Axonometric"></div>
                     <div class="page-footer"><span>Exploded Axonometric · 02</span></div>
                 </div>
                 </div>
@@ -243,29 +267,26 @@
                 <div id="page2022-2" class="notebook-spread">
                 <div class="journal-page left">
                     <div class="page-header"><span>Spring</span><span>Fig 1.2</span></div>
-                    <div class="sketch-frame"><img src="../images/2nd year/site axon-image.jpg" alt="Site Axonometric"></div>
+                    <div class="sketch-frame"><img src="../images/2nd year/expolded axon.png" alt="Community Center"></div>
                     <div class="page-footer"><span>Site Axonometric · 03</span></div>
                 </div>
                 <div class="journal-page right">
-                    <div class="page-header"><span>Community Center</span><span>Fig 1.3</span></div>
-                    <div class="sketch-frame"><img src="../images/2nd year/greenhouse_illustrative_render.png" alt="Greenhouse Render"></div>
-                    <div class="page-footer"><span>Site Plan &amp; Circulation · 04</span></div>
+                    <div class="page-header"><span>Community Center</span><span>Fig 1.4</span></div>
+                    <div class="sketch-frame"><img img src="../images/2nd year/exploded plan (transparent background).png"></div>
+                    <div class="page-footer"><span>Celosia Wall Section · 04</span></div>
                 </div>
                 </div>
 
                 <!-- Spread 3 (Pages 05–06) -->
                 <div id="page2022-3" class="notebook-spread">
                 <div class="journal-page left">
-                    <div class="page-header"><span>Spring</span><span>2023</span></div>
-                    <div>
-                    <h2 class="page-title">Materiality &amp; Thermal Mass</h2>
-                    <p>Study of locally sourced porous brick assemblies to regulate passive cooling across seasonal shifts.</p>
-                    </div>
-                    <div class="page-footer"><span>05</span></div>
+                    <div class="page-header"><span>Spring</span><span>Fig 1.2</span></div>
+                    <div class="sketch-frame"><img src="../images/2nd year/axon 1.png"></div>
+                    <div class="page-footer"><span>Site Axonometric · 05</span></div>
                 </div>
                 <div class="journal-page right">
                     <div class="page-header"><span>Community Center</span><span>Fig 1.4</span></div>
-                    <div class="sketch-frame"><img src="../images/2nd year/celosia-detail.png" alt="Celosia Wall Detail"></div>
+                    <div class="sketch-frame"><img src="../images/2nd year/elevation.png"></div>
                     <div class="page-footer"><span>Celosia Wall Section · 06</span></div>
                 </div>
                 </div>
@@ -274,12 +295,12 @@
                 <div id="page2022-4" class="notebook-spread">
                 <div class="journal-page left">
                     <div class="page-header"><span>Spring</span><span>Fig 1.5</span></div>
-                    <div class="sketch-frame"><img src="../images/2nd year/ground-plan.png" alt="Ground Floor Plan"></div>
+                    <div class="sketch-frame"><img src="../images/2nd year/perpsective render.png"></div>
                     <div class="page-footer"><span>Ground Floor Plan · 07</span></div>
                 </div>
                 <div class="journal-page right">
                     <div class="page-header"><span>Community Center</span><span>Fig 1.6</span></div>
-                    <div class="sketch-frame"><img src="../images/2nd year/courtyard-section.png" alt="Courtyard Section"></div>
+                    <div class="sketch-frame"><img src="../images/2nd year/long section.png"></div>
                     <div class="page-footer"><span>Longitudinal Section · 08</span></div>
                 </div>
                 </div>
@@ -292,16 +313,14 @@
                     <div class="page-footer"><span>Daylight Study · 09</span></div>
                 </div>
                 <div class="journal-page right">
-                    <div class="page-header"><span>Community Center</span><span>2023</span></div>
-                    <div>
-                    <h2 class="page-title">Public Thresholds</h2>
-                    <p>Sunken plazas and stepped seating blur the boundary between the street edge and civic gathering spaces.</p>
-                    </div>
-                    <div class="page-footer"><span>10</span></div>
+                    <div class="page-header"><span>Community Center</span><span>Fig 1.8</span></div>
+                    <div class="sketch-frame"><img src="../images/2nd year/courtyard-section.png" alt="Courtyard Section"></div>
+                    <div class="page-footer"><span>Longitudinal Section · 10</span></div>
                 </div>
                 </div>
-                    <div class="bookmark-ribbon"></div>
-                </div>
+
+                <div class="bookmark-ribbon"></div>
+            </div>
 
                 <div class="journal-controls">
                     <button class="btn-shelf" onclick="NotebooksOff()">← Back to shelf</button>
@@ -372,7 +391,7 @@
                 </div>
                 <div class="journal-page right">
                     <div class="page-header"><span>Project 01</span><span>Fig 1.1</span></div>
-                    <div class="sketch-frame"><img src="../images/3rd year/drawing1.png" alt="Project 01"></div>
+                    <div class="sketch-frame"><img src="../images/syrcuse community green house/Enscape_Perspective 1.png"></div>
                     <div class="page-footer"><span>Axonometric · 02</span></div>
                 </div>
                 </div>
@@ -381,12 +400,12 @@
                 <div id="page2023-2" class="notebook-spread">
                 <div class="journal-page left">
                     <div class="page-header"><span>Fall</span><span>Fig 1.2</span></div>
-                    <div class="sketch-frame"><img src="../images/3rd year/drawing2.png" alt="Site Plan"></div>
+                    <div class="sketch-frame"><img src="../images/syrcuse community green house/EXPLODED AXON (1).png"></div>
                     <div class="page-footer"><span>Site Plan · 03</span></div>
                 </div>
                 <div class="journal-page right">
                     <div class="page-header"><span>Project 01</span><span>Fig 1.3</span></div>
-                    <div class="sketch-frame"><img src="../images/3rd year/drawing3.png" alt="Section"></div>
+                    <div class="sketch-frame"><img src="../images/syrcuse community green house/model photo.png"></div>
                     <div class="page-footer"><span>Building Section · 04</span></div>
                 </div>
                 </div>
@@ -394,16 +413,13 @@
                 <!-- Spread 3 (Pages 05–06) -->
                 <div id="page2023-3" class="notebook-spread">
                 <div class="journal-page left">
-                    <div class="page-header"><span>Spring</span><span>2024</span></div>
-                    <div>
-                    <h2 class="page-title">3rd Year Studio Project 02</h2>
-                    <p>Notes on materiality, facade systems, and spatial organization for your spring project.</p>
-                    </div>
-                    <div class="page-footer"><span>05</span></div>
+                    <div class="page-header"><span>Project 02</span><span>Fig 2.1</span></div>
+                    <div class="sketch-frame"><img src="../images/syrcuse community green house/ground floor plan (1).jpg"></div>
+                    <div class="page-footer"><span>Facade Detail · 06</span></div>
                 </div>
                 <div class="journal-page right">
                     <div class="page-header"><span>Project 02</span><span>Fig 2.1</span></div>
-                    <div class="sketch-frame"><img src="../images/3rd year/drawing4.png" alt="Facade Detail"></div>
+                    <div class="sketch-frame"><img src="../images/syrcuse community green house/Enscape_Perpective 2.png"></div>
                     <div class="page-footer"><span>Facade Detail · 06</span></div>
                 </div>
                 </div>
@@ -479,7 +495,7 @@
                     </div>
                     <div class="journal-page right">
                         <div class="page-header"><span>Project 01</span><span>Fig 1.1</span></div>
-                        <div class="sketch-frame"><img src="../images/4th year/drawing1.png" alt="Project 01"></div>
+                        <div class="sketch-frame"><img src="../images/syrcuse community green house/Enscape_Perspective 1.png" alt="Project 01"></div>
                         <div class="page-footer"><span>Masterplan Axonometric · 02</span></div>
                     </div>
                     </div>
@@ -488,12 +504,12 @@
                     <div id="page2024-2" class="notebook-spread">
                     <div class="journal-page left">
                         <div class="page-header"><span>Fall</span><span>Fig 1.2</span></div>
-                        <div class="sketch-frame"><img src="../images/4th year/drawing2.png" alt="Site Plan"></div>
+                        <div class="sketch-frame"><img src="../images/syrcuse community green house/EXPLODED AXON (1).png" alt="Site Plan"></div>
                         <div class="page-footer"><span>Site Context · 03</span></div>
                     </div>
                     <div class="journal-page right">
                         <div class="page-header"><span>Project 01</span><span>Fig 1.3</span></div>
-                        <div class="sketch-frame"><img src="../images/4th year/drawing3.png" alt="Section"></div>
+                        <div class="sketch-frame"><img src="../images/syrcuse community green house/model photo.png"></div>
                         <div class="page-footer"><span>Tectonic Section · 04</span></div>
                     </div>
                     </div>
@@ -501,17 +517,42 @@
                     <!-- Spread 3 (Pages 05–06) -->
                     <div id="page2024-3" class="notebook-spread">
                     <div class="journal-page left">
-                        <div class="page-header"><span>Spring</span><span>2025</span></div>
-                        <div>
-                        <h2 class="page-title">4th Year Studio Project 02</h2>
-                        <p>Notes on environmental systems, structural details, and final portfolio synthesis.</p>
-                        </div>
-                        <div class="page-footer"><span>05</span></div>
+                        <div class="page-header"><span>Fall</span><span>Fig 1.2</span></div>
+                        <div class="sketch-frame"><img src="../images/syrcuse community green house/ground floor plan (1).jpg" alt="Site Plan"></div>
+                        <div class="page-footer"><span>Site Context · 05</span></div>
                     </div>
                     <div class="journal-page right">
                         <div class="page-header"><span>Project 02</span><span>Fig 2.1</span></div>
-                        <div class="sketch-frame"><img src="../images/4th year/drawing4.png" alt="Detail"></div>
+                        <div class="sketch-frame"><img src="../images/syrcuse community green house/Enscape_Perpective 2.png" alt="Detail"></div>
                         <div class="page-footer"><span>Wall Assembly · 06</span></div>
+                    </div>
+                    </div>
+
+                    <!-- Spread 4 (Pages 07–08) -->
+                    <div id="page2024-4" class="notebook-spread">
+                    <div class="journal-page left">
+                        <div class="page-header"><span>Fall</span><span>Fig 1.2</span></div>
+                        <div class="sketch-frame"><img src="../images/syrcuse community green house/Section1.png" alt="Site Plan"></div>
+                        <div class="page-footer"><span>Site Context · 07</span></div>
+                    </div>
+                    <div class="journal-page right">
+                        <div class="page-header"><span>Project 02</span><span>Fig 2.1</span></div>
+                        <div class="sketch-frame"><img src="../images/syrcuse community green house/Section2.png" alt="Detail"></div>
+                        <div class="page-footer"><span>Wall Assembly · 08</span></div>
+                    </div>
+                    </div>
+
+                    <!-- Spread 4 (Pages 09–10) -->
+                    <div id="page2024-5" class="notebook-spread">
+                    <div class="journal-page left">
+                        <div class="page-header"><span>Fall</span><span>Fig 1.2</span></div>
+                        <div class="sketch-frame"><img src="../images/syrcuse community green house/Section1-part1.png"></div>
+                        <div class="page-footer"><span>Site Context · 09</span></div>
+                    </div>
+                    <div class="journal-page right">
+                        <div class="page-header"><span>Project 02</span><span>Fig 2.1</span></div>
+                        <div class="sketch-frame"><img src="../images/syrcuse community green house/Section1_part2.png" alt="Detail"></div>
+                        <div class="page-footer"><span>Wall Assembly · 10</span></div>
                     </div>
                     </div>
 
@@ -531,7 +572,7 @@
                 </div>
             <script>
             let currentSpread2024 = 1;
-            const totalSpreads2024 = 3; // Update this number whenever you add more spreads to 2024
+            const totalSpreads2024 = 5; // Update this number whenever you add more spreads to 2024
 
             function show2024Spread(spreadNum) {
             currentSpread2024 = Math.max(1, Math.min(spreadNum, totalSpreads2024));
@@ -587,7 +628,7 @@
                 </div>
                 <div class="journal-page right">
                     <div class="page-header"><span>Thesis 01</span><span>Fig 1.1</span></div>
-                    <div class="sketch-frame"><img src="../images/5th year/drawing1.png" alt="Thesis 01"></div>
+                    <div class="sketch-frame"><img src="../images/3rd year/RenderExterior.png"></div>
                     <div class="page-footer"><span>Conceptual Diagram · 02</span></div>
                 </div>
                 </div>
@@ -596,12 +637,12 @@
                 <div id="page2025-2" class="notebook-spread">
                 <div class="journal-page left">
                     <div class="page-header"><span>Fall</span><span>Fig 1.2</span></div>
-                    <div class="sketch-frame"><img src="../images/5th year/drawing2.png" alt="Site Plan"></div>
+                    <div class="sketch-frame"><img src="../images/3rd year/ExplodedAxon.png"></div>
                     <div class="page-footer"><span>Site Mapping · 03</span></div>
                 </div>
                 <div class="journal-page right">
                     <div class="page-header"><span>Thesis 01</span><span>Fig 1.3</span></div>
-                    <div class="sketch-frame"><img src="../images/5th year/drawing3.png" alt="Section"></div>
+                    <div class="sketch-frame"><img src="../images/3rd year/ObliquePlan.png"></div>
                     <div class="page-footer"><span>Spatial Section · 04</span></div>
                 </div>
                 </div>
@@ -609,16 +650,13 @@
                 <!-- Spread 3 (Pages 05–06) -->
                 <div id="page2025-3" class="notebook-spread">
                 <div class="journal-page left">
-                    <div class="page-header"><span>Spring</span><span>2026</span></div>
-                    <div>
-                    <h2 class="page-title">5th Year Thesis / Studio 02</h2>
-                    <p>Final design synthesis, structural tectonics, and exhibition presentation drawings.</p>
-                    </div>
-                    <div class="page-footer"><span>05</span></div>
+                    <div class="page-header"><span>Fall</span><span>Fig 1.2</span></div>
+                    <div class="sketch-frame"><img src="../images/3rd year/SectionTechnical.jpg"></div>
+                    <div class="page-footer"><span>Site Mapping · 05</span></div>
                 </div>
                 <div class="journal-page right">
                     <div class="page-header"><span>Thesis 02</span><span>Fig 2.1</span></div>
-                    <div class="sketch-frame"><img src="../images/5th year/drawing4.png" alt="Final Render"></div>
+                    <div class="sketch-frame"><img src="../images/3rd year/ElevationTechnical.jpg"></div>
                     <div class="page-footer"><span>Final Perspective · 06</span></div>
                 </div>
                 </div>
@@ -708,7 +746,7 @@
                     </div>
                     <div class="journal-page right">
                         <div class="page-header"><span>Project 01</span><span>Fig 1.3</span></div>
-                        <div class="sketch-frame"><img src="../images/4th year/PNG/sketch.jpeg"></div>
+                        <div class="sketch-frame"><img src="../images/4th year/PNG/A2.1 A2.2 ELEVATIONS (P2)_Page_1.png"></div>
                         <div class="page-footer"><span>Detail Section · 04</span></div>
                     </div>
                     </div>
@@ -730,14 +768,28 @@
                     <!-- Spread 4 (Pages 07–08) -->
                     <div id="page2026-4" class="notebook-spread">
                     <div class="journal-page left">
-                        <div class="page-header"><span>Summer</span><span>Fig 1.4</span></div>
+                        <div class="page-header"><span>Summer</span><span>Fig 1.6</span></div>
                         <div class="sketch-frame"><img src="../images/4th year/PNG/GROUND PLAN.png"></div>
                         <div class="page-footer"><span>Site Plan · 07</span></div>
                     </div>
                     <div class="journal-page right">
-                        <div class="page-header"><span>Project 02</span><span>Fig 1.5</span></div>
+                        <div class="page-header"><span>Project 02</span><span>Fig 1.7</span></div>
                         <div class="sketch-frame"><img src="../images/4th year/PNG/STRUCTURE PLAN.png"></div>
                         <div class="page-footer"><span>Interior Perspective · 08</span></div>
+                    </div>
+                    </div>
+
+                    <!-- Spread 5 (Pages 09–10) -->
+                    <div id="page2026-5" class="notebook-spread">
+                    <div class="journal-page left">
+                        <div class="page-header"><span>Summer</span><span>Fig 1.7</span></div>
+                        <div class="sketch-frame"><img src="../images/4th year/PNG/BAY AXON-page-1.png"></div>
+                        <div class="page-footer"><span>Site Plan · 09</span></div>
+                    </div>
+                    <div class="journal-page right">
+                        <div class="page-header"><span>Project 02</span><span>Fig 1.8</span></div>
+                        <div class="sketch-frame"><img src="../images/4th year/PNG/BAY AXON-page-2.png"></div>
+                        <div class="page-footer"><span>Interior Perspective · 10</span></div>
                     </div>
                     </div>
 
@@ -757,7 +809,7 @@
             </div>
             <script>
                 let currentSpread2026 = 1;
-            const totalSpreads2026 = 4; // Update this number whenever you add more spreads to 2026
+            const totalSpreads2026 = 5; // Update this number whenever you add more spreads to 2026
 
             function show2026Spread(spreadNum) {
             currentSpread2026 = Math.max(1, Math.min(spreadNum, totalSpreads2026));
@@ -794,43 +846,139 @@
             </script>
             <!-- Other Notebook -->
             <div id="bookother">
-                <div class="journal-top-bar">
-                    <h1>Architecture Journals</h1>
-                    <div class="journal-meta">Other · Sketchbook</div>
+            <div class="journal-top-bar">
+                <h1>Architecture Journals</h1>
+                <div class="journal-meta">Other · Notebook 6</div>
+            </div>
+
+            <div class="notebook-cover">
+                <!-- Spread 1 (Pages 01–02) -->\
+                 
+                <div id="pageother-1" class="notebook-spread active">
+                <div class="journal-page left">
+                    <div class="page-header"><span>Spring</span><span>Other Works</span></div>
+                    <div>
+                    <h2 class="page-title">2026 Portfolio / Practice 01</h2>
+                    <p>Brief description of your 2026 architectural work, competitions, or built projects.</p>
+                    </div>
+                    <div class="page-footer"><span>01</span></div>
+                </div>
+                <div class="journal-page right">
+                    <div class="page-header"><span>Project 01</span><span>Fig 1.1</span></div>
+                    <div class="sketch-frame"><img src="../images/4th year/PNG/model photo 1.jpg" alt="Model Photo"></div>
+                    <div class="page-footer"><span>Axonometric · 02</span></div>
+                </div>
                 </div>
 
-                <div class="notebook-cover">
-                    <div class="notebook-spread">
-                        <div class="journal-page left">
-                            <div class="page-header"><span>Page 01</span><span>Other</span></div>
-                            <div>
-                                <h2 class="page-title">Travel &amp; Field Sketches</h2>
-                                <p>Quick ink and watercolor studies drawn on location during summer architecture trips.</p>
-                            </div>
-                            <div class="page-footer"><span>01</span></div>
-                        </div>
-                        <div class="journal-page right">
-                            <div class="page-header"><span>Page 02</span><span>Ink Sketchbook</span></div>
-                            <div class="sketch-frame"><img src="https://unsplash.com" alt="Travel Sketches"></div>
-                            <div class="page-footer"><span>Summer Studies · 02</span></div>
-                        </div>
-                    </div>
-                    <div class="bookmark-ribbon"></div>
+                <!-- Spread 2 (Pages 03–04) -->
+                <div id="pageother-2" class="notebook-spread">
+                <div class="journal-page left">
+                    <div class="page-header"><span>Summer</span><span>Fig 1.2</span></div>
+                    <div class="sketch-frame"><img src="../images/4th year/PNG/BIG AXON.png" alt="Big Axon"></div>
+                    <div class="page-footer"><span>Site Plan · 03</span></div>
+                </div>
+                <div class="journal-page right">
+                    <div class="page-header"><span>Project 01</span><span>Fig 1.3</span></div>
+                    <div class="sketch-frame"><img src="../images/4th year/PNG/sketch.jpeg" alt="Sketch"></div>
+                    <div class="page-footer"><span>Detail Section · 04</span></div>
+                </div>
                 </div>
 
-                <div class="journal-controls">
-                    <button class="btn-shelf" onclick="NotebooksOff()">← Back to shelf</button>
-                    <span class="page-counter">Other</span>
-                    <div class="page-nav-buttons">
-                        <button class="btn-nav" disabled>← Previous</button>
-                        <button class="btn-nav" disabled>Next →</button>
-                    </div>
+                <!-- Spread 3 (Pages 05–06) -->
+                <div id="pageother-3" class="notebook-spread">
+                <div class="journal-page left">
+                    <div class="page-header"><span>Summer</span><span>Fig 1.4</span></div>
+                    <div class="sketch-frame"><img src="../images/4th year/PNG/WALL ASSEMBLY .png" alt="Wall Assembly"></div>
+                    <div class="page-footer"><span>Site Plan · 05</span></div>
                 </div>
+                <div class="journal-page right">
+                    <div class="page-header"><span>Project 02</span><span>Fig 1.5</span></div>
+                    <div class="sketch-frame"><img src="../images/4th year/PNG/WALL ASSEMBLY zoom in.png" alt="Wall Assembly Zoom"></div>
+                    <div class="page-footer"><span>Interior Perspective · 06</span></div>
+                </div>
+                </div>
+
+                <div class="bookmark-ribbon"></div>
+            </div>
+
+            <div class="journal-controls">
+                <button class="btn-shelf" onclick="NotebooksOff()">← Back to shelf</button>
+                <span id="page-counter-other" class="page-counter">Pages 01–02 / 06</span>
+                <div class="page-nav-buttons">
+                <button id="prev-other" class="btn-nav" onclick="changeotherPage(-1)">← Previous</button>
+                <button id="next-other" class="btn-nav" onclick="changeotherPage(1)">Next →</button>
+                </div>
+            </div>
+            </div>
+
+            <script>
+            let currentSpreadOther = 1;
+            const totalSpreadsOther = 3; // 3 spreads = 6 pages
+
+            function showOtherSpread(spreadNum) {
+                currentSpreadOther = Math.max(1, Math.min(spreadNum, totalSpreadsOther));
+
+                for (let i = 1; i <= totalSpreadsOther; i++) {
+                const spread = document.getElementById(`pageother-${i}`);
+                if (spread) {
+                    spread.classList.remove('active');
+                    spread.style.display = 'none';
+
+                    if (i === currentSpreadOther) {
+                    void spread.offsetWidth;
+                    spread.classList.add('active');
+                    spread.style.display = 'flex';
+                    }
+                }
+                }
+
+                const counter = document.getElementById('page-counter-other');
+                if (counter) {
+                const leftPage = String(currentSpreadOther * 2 - 1).padStart(2, '0');
+                const rightPage = String(currentSpreadOther * 2).padStart(2, '0');
+                counter.textContent = `Pages ${leftPage}–${rightPage} / ${totalSpreadsOther * 2}`;
+                }
+
+                const prevBtn = document.getElementById('prev-other');
+                const nextBtn = document.getElementById('next-other');
+                if (prevBtn) prevBtn.disabled = currentSpreadOther === 1;
+                if (nextBtn) nextBtn.disabled = currentSpreadOther === totalSpreadsOther;
+            }
+
+            function changeotherPage(direction) {
+                showOtherSpread(currentSpreadOther + direction);
+            }
+
+            showOtherSpread(1);
+
+            </script>
+
+
             </div>
 
         </div>
     </div>
 
-    
+<div id="big-view"><img id="big-image" alt="Enlarged view"></div>
+
+<script>
+    const bigView = document.getElementById('big-view');
+    const bigImage = document.getElementById('big-image');
+
+    // clicking a picture box opens its image
+    document.querySelectorAll('.sketch-frame').forEach(function (frame) {
+        frame.addEventListener('click', function () {
+            const img = frame.querySelector('img');
+            if (!img) return;
+            bigImage.src = img.src;
+            bigView.style.display = 'block';
+        });
+    });
+
+    // clicking anywhere on the big view closes it
+    bigView.addEventListener('click', function () {
+        bigView.style.display = 'none';
+    });
+</script>   
 </body>
 </html>
