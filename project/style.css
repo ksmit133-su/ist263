@@ -741,3 +741,9 @@ footer {
     transform: rotateY(0deg) scale(1);
   }
 }
+
+footer {
+    text-align: center;
+    padding: 0 20px;
+    color: #555555;   /* darker gray, easier to read */
+}
