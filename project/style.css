@@ -4,7 +4,15 @@
     padding: 0;
     box-sizing: border-box;
 }
-
+/* 1. skip content */
+.skip {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 
 body {
     font-family: "Space Mono", "Courier Prime", Courier, monospace;
